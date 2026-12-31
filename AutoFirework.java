@@ -7,7 +7,6 @@ import net.minecraft.util.Hand;
 public class AutoFirework {
 
     public static boolean enabled = false;
-
     private static long nextUseTime = 0;
 
     public static void tick(MinecraftClient client) {
@@ -41,7 +40,6 @@ public class AutoFirework {
         }
 
         int oldSlot = client.player.getInventory().selectedSlot;
-
         client.player.getInventory().selectedSlot = slot;
 
         client.interactionManager.interactItem(
