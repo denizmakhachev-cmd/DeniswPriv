@@ -24,10 +24,12 @@ public class DeniswPrivScreen extends Screen {
     };
 
     private final boolean[][] enabled = new boolean[6][4];
-private boolean autoFirework = true;
-private int minDelay = 100;
-private int maxDelay = 1000;
-private boolean silentMode = true;
+
+    private boolean autoFirework = true;
+    private int minDelay = 100;
+    private int maxDelay = 1000;
+    private boolean silentMode = true;
+
     public DeniswPrivScreen() {
         super(Text.literal("DeniswPriv"));
     }
@@ -41,7 +43,6 @@ private boolean silentMode = true;
 
         context.fill(x, y, x + 520, y + 320, 0xE9101420);
         context.fill(x, y, x + 520, y + 38, 0xFF171F30);
-
         context.fill(x, y + 38, x + 145, y + 320, 0xFF111722);
 
         context.drawText(textRenderer, "DeniswPriv", x + 15, y + 14, 0xFF55AAFF, false);
@@ -55,24 +56,12 @@ private boolean silentMode = true;
                 context.fill(x + 8, cy - 5, x + 11, cy + 23, 0xFF55AAFF);
             }
 
-            context.drawText(
-                textRenderer,
-                categories[i],
-                x + 20,
-                cy + 4,
-                selectedCategory == i ? 0xFF55AAFF : 0xFFCCCCCC,
-                false
-            );
+            context.drawText(textRenderer, categories[i], x + 20, cy + 4,
+                selectedCategory == i ? 0xFF55AAFF : 0xFFCCCCCC, false);
         }
 
-        context.drawText(
-            textRenderer,
-            categories[selectedCategory],
-            x + 165,
-            y + 55,
-            0xFF55AAFF,
-            false
-        );
+        context.drawText(textRenderer, categories[selectedCategory],
+            x + 165, y + 55, 0xFF55AAFF, false);
 
         String[] currentModules = modules[selectedCategory];
 
@@ -80,29 +69,32 @@ private boolean silentMode = true;
             int my = y + 85 + i * 43;
 
             context.fill(x + 160, my, x + 505, my + 34, 0xFF1C2635);
-
-            context.drawText(
-                textRenderer,
-                currentModules[i],
-                x + 175,
-                my + 12,
-                0xFFFFFFFF,
-                false
-            );
+            context.drawText(textRenderer, currentModules[i],
+                x + 175, my + 12, 0xFFFFFFFF, false);
 
             int color = enabled[selectedCategory][i]
-                ? 0xFF55AAFF
-                : 0xFF555D69;
+                ? 0xFF55AAFF : 0xFF555D69;
 
             context.fill(x + 470, my + 10, x + 492, my + 24, color);
         }
-if (selectedCategory == 0 && enabled[0][0]) {
-    context.drawText(textRenderer, "Target Settings",
-        x + 165, y + 275, 0xFF55AAFF, false);
 
-    context.drawText(textRenderer, "Auto Firework: " + autoFirework,
-        x + 165, y + 290, 0xFFFFFFFF, false);
-}
+        if (selectedCategory == 0 && enabled[0][0]) {
+            context.drawText(textRenderer, "Target Settings",
+                x + 165, y + 250, 0xFF55AAFF, false);
+
+            context.drawText(textRenderer, "Auto Firework: " + autoFirework,
+                x + 165, y + 265, 0xFFFFFFFF, false);
+
+            context.drawText(textRenderer, "Min Delay: " + minDelay + " ms",
+                x + 165, y + 280, 0xFFFFFFFF, false);
+
+            context.drawText(textRenderer, "Max Delay: " + maxDelay + " ms",
+                x + 165, y + 295, 0xFFFFFFFF, false);
+
+            context.drawText(textRenderer, "Mode: " + (silentMode ? "Silent" : "Normal"),
+                x + 165, y + 310, 0xFFFFFFFF, false);
+        }
+
         super.render(context, mouseX, mouseY, delta);
     }
 
