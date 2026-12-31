@@ -45,8 +45,11 @@ public class DeniswPrivScreen extends Screen {
         context.fill(x, y, x + 520, y + 38, 0xFF171F30);
         context.fill(x, y + 38, x + 145, y + 320, 0xFF111722);
 
-        context.drawText(textRenderer, "DeniswPriv", x + 15, y + 14, 0xFF55AAFF, false);
-        context.drawText(textRenderer, "1.20.1", x + 465, y + 14, 0xFF888888, false);
+        context.drawText(textRenderer, "DeniswPriv",
+            x + 15, y + 14, 0xFF55AAFF, false);
+
+        context.drawText(textRenderer, "1.20.1",
+            x + 465, y + 14, 0xFF888888, false);
 
         for (int i = 0; i < categories.length; i++) {
             int cy = y + 55 + i * 36;
@@ -56,7 +59,8 @@ public class DeniswPrivScreen extends Screen {
                 context.fill(x + 8, cy - 5, x + 11, cy + 23, 0xFF55AAFF);
             }
 
-            context.drawText(textRenderer, categories[i], x + 20, cy + 4,
+            context.drawText(textRenderer, categories[i],
+                x + 20, cy + 4,
                 selectedCategory == i ? 0xFF55AAFF : 0xFFCCCCCC, false);
         }
 
@@ -69,6 +73,7 @@ public class DeniswPrivScreen extends Screen {
             int my = y + 85 + i * 43;
 
             context.fill(x + 160, my, x + 505, my + 34, 0xFF1C2635);
+
             context.drawText(textRenderer, currentModules[i],
                 x + 175, my + 12, 0xFFFFFFFF, false);
 
@@ -82,16 +87,20 @@ public class DeniswPrivScreen extends Screen {
             context.drawText(textRenderer, "Target Settings",
                 x + 165, y + 250, 0xFF55AAFF, false);
 
-            context.drawText(textRenderer, "Auto Firework: " + autoFirework,
+            context.drawText(textRenderer,
+                "Auto Firework: " + (autoFirework ? "ON" : "OFF"),
                 x + 165, y + 265, 0xFFFFFFFF, false);
 
-            context.drawText(textRenderer, "Min Delay: " + minDelay + " ms",
+            context.drawText(textRenderer,
+                "Min Delay: " + minDelay + " ms",
                 x + 165, y + 280, 0xFFFFFFFF, false);
 
-            context.drawText(textRenderer, "Max Delay: " + maxDelay + " ms",
+            context.drawText(textRenderer,
+                "Max Delay: " + maxDelay + " ms",
                 x + 165, y + 295, 0xFFFFFFFF, false);
 
-            context.drawText(textRenderer, "Mode: " + (silentMode ? "Silent" : "Normal"),
+            context.drawText(textRenderer,
+                "Mode: " + (silentMode ? "Silent" : "Normal"),
                 x + 165, y + 310, 0xFFFFFFFF, false);
         }
 
@@ -121,6 +130,32 @@ public class DeniswPrivScreen extends Screen {
                     && mouseY >= my && mouseY <= my + 34) {
                     enabled[selectedCategory][i] =
                         !enabled[selectedCategory][i];
+                    return true;
+                }
+            }
+
+            if (selectedCategory == 0 && enabled[0][0]
+                && mouseX >= x + 160 && mouseX <= x + 505) {
+
+                if (mouseY >= y + 260 && mouseY < y + 277) {
+                    autoFirework = !autoFirework;
+                    return true;
+                }
+
+                if (mouseY >= y + 277 && mouseY < y + 292) {
+                    minDelay = minDelay >= 1000 ? 100 : minDelay + 100;
+                    if (minDelay > maxDelay) maxDelay = minDelay;
+                    return true;
+                }
+
+                if (mouseY >= y + 292 && mouseY < y + 307) {
+                    maxDelay = maxDelay >= 1000 ? 100 : maxDelay + 100;
+                    if (maxDelay < minDelay) minDelay = maxDelay;
+                    return true;
+                }
+
+                if (mouseY >= y + 307 && mouseY <= y + 320) {
+                    silentMode = !silentMode;
                     return true;
                 }
             }
