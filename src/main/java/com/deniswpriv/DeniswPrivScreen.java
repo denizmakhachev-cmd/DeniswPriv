@@ -15,7 +15,7 @@ public class DeniswPrivScreen extends Screen {
     };
 
     private final String[][] modules = {
-        {"AimAssist", "AutoClicker", "Reach", "Velocity"},
+        {"Target"},
         {"ESP", "FullBright", "Nametags", "Chams"},
         {"Sprint", "Fly", "Speed", "Elytra"},
         {"Watermark", "ArrayList", "Notifications"},
