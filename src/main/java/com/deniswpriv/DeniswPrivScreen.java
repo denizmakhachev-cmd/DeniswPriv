@@ -1,4 +1,3 @@
-
 package com.deniswpriv;
 
 import net.minecraft.client.gui.DrawContext;
@@ -25,7 +24,6 @@ public class DeniswPrivScreen extends Screen {
 
     private final boolean[][] enabled = new boolean[6][4];
 
-    private boolean autoFirework = true;
     private int minDelay = 100;
     private int maxDelay = 1000;
     private boolean silentMode = true;
@@ -88,7 +86,7 @@ public class DeniswPrivScreen extends Screen {
                 x + 165, y + 250, 0xFF55AAFF, false);
 
             context.drawText(textRenderer,
-                "Auto Firework: " + (autoFirework ? "ON" : "OFF"),
+                "Auto Firework: " + (AutoFirework.enabled ? "ON" : "OFF"),
                 x + 165, y + 265, 0xFFFFFFFF, false);
 
             context.drawText(textRenderer,
@@ -123,22 +121,11 @@ public class DeniswPrivScreen extends Screen {
                 }
             }
 
-            for (int i = 0; i < modules[selectedCategory].length; i++) {
-                int my = y + 85 + i * 43;
-
-                if (mouseX >= x + 160 && mouseX <= x + 505
-                    && mouseY >= my && mouseY <= my + 34) {
-                    enabled[selectedCategory][i] =
-                        !enabled[selectedCategory][i];
-                    return true;
-                }
-            }
-
             if (selectedCategory == 0 && enabled[0][0]
                 && mouseX >= x + 160 && mouseX <= x + 505) {
 
                 if (mouseY >= y + 260 && mouseY < y + 277) {
-                    autoFirework = !autoFirework;
+                    AutoFirework.enabled = !AutoFirework.enabled;
                     return true;
                 }
 
@@ -156,6 +143,17 @@ public class DeniswPrivScreen extends Screen {
 
                 if (mouseY >= y + 307 && mouseY <= y + 320) {
                     silentMode = !silentMode;
+                    return true;
+                }
+            }
+
+            for (int i = 0; i < modules[selectedCategory].length; i++) {
+                int my = y + 85 + i * 43;
+
+                if (mouseX >= x + 160 && mouseX <= x + 505
+                    && mouseY >= my && mouseY <= my + 34) {
+                    enabled[selectedCategory][i] =
+                        !enabled[selectedCategory][i];
                     return true;
                 }
             }
