@@ -96,7 +96,13 @@ private boolean silentMode = true;
 
             context.fill(x + 470, my + 10, x + 492, my + 24, color);
         }
+if (selectedCategory == 0 && enabled[0][0]) {
+    context.drawText(textRenderer, "Target Settings",
+        x + 165, y + 275, 0xFF55AAFF, false);
 
+    context.drawText(textRenderer, "Auto Firework: " + autoFirework,
+        x + 165, y + 290, 0xFFFFFFFF, false);
+}
         super.render(context, mouseX, mouseY, delta);
     }
 
