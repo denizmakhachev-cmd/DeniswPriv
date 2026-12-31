@@ -21,9 +21,13 @@ public class DeniswPriv implements ClientModInitializer {
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+
+            AutoFirework.tick(client);
+
             while (openGui.wasPressed()) {
                 client.setScreen(new DeniswPrivScreen());
             }
+
         });
     }
 }
