@@ -24,7 +24,10 @@ public class DeniswPrivScreen extends Screen {
     };
 
     private final boolean[][] enabled = new boolean[6][4];
-
+private boolean autoFirework = true;
+private int minDelay = 100;
+private int maxDelay = 1000;
+private boolean silentMode = true;
     public DeniswPrivScreen() {
         super(Text.literal("DeniswPriv"));
     }
