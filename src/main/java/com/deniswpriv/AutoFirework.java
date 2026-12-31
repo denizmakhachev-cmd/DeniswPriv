@@ -1,46 +1,31 @@
 package com.deniswpriv;
 
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.item.Items;
-import net.minecraft.util.Hand;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.util.InputUtil;
+import org.lwjgl.glfw.GLFW;
 
-public class AutoFirework {
+public class DeniswPriv implements ClientModInitializer {
 
-    public static boolean enabled = true;
-    private static long nextUseTime = 0;
+    private static KeyBinding openGui;
 
-    public static void tick(MinecraftClient client) {
-        if (!enabled || client.player == null
-                || client.interactionManager == null) {
-            return;
-        }
+    @Override
+    public void onInitializeClient() {
+        openGui = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+            "key.deniswpriv.gui",
+            InputUtil.Type.KEYSYM,
+            GLFW.GLFW_KEY_F6,
+            "category.deniswpriv"
+        ));
 
-        if (!client.player.isFallFlying()) {
-            return;
-        }
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            AutoFirework.tick(client);
 
-        long now = System.currentTimeMillis();
-
-        if (now < nextUseTime) {
-            return;
-        }
-
-        for (int i = 0; i < 9; i++) {
-            if (client.player.getInventory()
-                    .getStack(i).isOf(Items.FIREWORK_ROCKET)) {
-
-                int oldSlot = client.player.getInventory().selectedSlot;
-                client.player.getInventory().selectedSlot = i;
-
-                client.interactionManager.interactItem(
-                    client.player, Hand.MAIN_HAND
-                );
-
-                client.player.getInventory().selectedSlot = oldSlot;
-
-                nextUseTime = now + 1000;
-                break;
+            while (openGui.wasPressed()) {
+                client.setScreen(new DeniswPrivScreen());
             }
-        }
+        });
     }
 }
