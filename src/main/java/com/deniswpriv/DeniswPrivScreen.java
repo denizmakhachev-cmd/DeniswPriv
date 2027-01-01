@@ -19,24 +19,18 @@ public class DeniswPrivScreen extends Screen {
 
     private final String[][] modules = {
         {"Target", "Aim Assist", "Trigger"},
-        {"ESP", "FullBright", "Nametags", "Chams"},
+        {"ESP", "FullBright", "Nametags", "Chams", "Costume Sky"},
         {"Sprint", "Fly", "Speed", "Elytra"},
         {"Watermark", "ArrayList", "Notifications"},
         {"GUI Settings", "Theme", "Colors"},
         {"Save Config", "Load Config"}
     };
 
-    private final boolean[][] enabled = new boolean[6][4];
-    private final int[][] keybinds = new int[6][4];
-
-    private boolean silentMode = true;
+    private final boolean[][] enabled = new boolean[6][5];
+    private final int[][] keybinds = new int[6][5];
 
     public DeniswPrivScreen() {
         super(Text.literal("BYPASSER"));
-
-        keybinds[0][0] = GLFW.GLFW_KEY_UNKNOWN;
-        keybinds[0][1] = GLFW.GLFW_KEY_UNKNOWN;
-        keybinds[0][2] = GLFW.GLFW_KEY_UNKNOWN;
     }
 
     @Override
@@ -46,16 +40,16 @@ public class DeniswPrivScreen extends Screen {
         this.renderBackground(context);
 
         int x = (width - 430) / 2;
-        int y = (height - 270) / 2;
+        int y = (height - 300) / 2;
 
-        context.fill(x, y, x + 430, y + 270, 0xD9090909);
+        context.fill(x, y, x + 430, y + 300, 0xD9090909);
         context.fill(x, y, x + 430, y + 38, 0xCC242424);
-        context.fill(x, y + 38, x + 115, y + 270, 0xAA181818);
+        context.fill(x, y + 38, x + 115, y + 300, 0xAA181818);
 
         context.fill(x, y, x + 430, y + 1, 0x99FFFFFF);
-        context.fill(x, y, x + 1, y + 270, 0x66FFFFFF);
-        context.fill(x + 429, y, x + 430, y + 270, 0x44FFFFFF);
-        context.fill(x, y + 269, x + 430, y + 270, 0x44FFFFFF);
+        context.fill(x, y, x + 1, y + 300, 0x66FFFFFF);
+        context.fill(x + 429, y, x + 430, y + 300, 0x44FFFFFF);
+        context.fill(x, y + 299, x + 430, y + 300, 0x44FFFFFF);
 
         context.drawText(textRenderer, "BYPASSER",
             x + 14, y + 15, 0xFFFFFFFF, false);
@@ -64,7 +58,7 @@ public class DeniswPrivScreen extends Screen {
             x + 382, y + 15, 0xFFAAAAAA, false);
 
         for (int i = 0; i < categories.length; i++) {
-            int cy = y + 54 + i * 33;
+            int cy = y + 54 + i * 36;
 
             if (selectedCategory == i) {
                 context.fill(x + 7, cy - 5,
@@ -85,19 +79,19 @@ public class DeniswPrivScreen extends Screen {
         String[] currentModules = modules[selectedCategory];
 
         for (int i = 0; i < currentModules.length; i++) {
-            int my = y + 75 + i * 52;
+            int my = y + 75 + i * 42;
 
             context.fill(x + 128, my,
-                x + 414, my + 43, 0x77383838);
+                x + 414, my + 36, 0x77383838);
 
             context.drawText(textRenderer, currentModules[i],
-                x + 140, my + 8, 0xFFFFFFFF, false);
+                x + 140, my + 5, 0xFFFFFFFF, false);
 
             context.drawText(textRenderer,
                 enabled[selectedCategory][i] ? "ON" : "OFF",
-                x + 140, my + 25,
+                x + 140, my + 20,
                 enabled[selectedCategory][i]
-                    ? 0xFFFFFFFF : 0xFF999999, false);
+                    ? 0xFF55FFAA : 0xFF999999, false);
 
             String keyName = keybinds[selectedCategory][i]
                 == GLFW.GLFW_KEY_UNKNOWN
@@ -106,12 +100,12 @@ public class DeniswPrivScreen extends Screen {
                     keybinds[selectedCategory][i], 0
                   ).getLocalizedText().getString();
 
-            context.fill(x + 310, my + 8,
-                x + 405, my + 34, 0xAA222222);
+            context.fill(x + 310, my + 5,
+                x + 405, my + 30, 0xAA222222);
 
             context.drawText(textRenderer,
                 waitingForKey == i ? "PRESS KEY" : keyName,
-                x + 318, my + 17, 0xFFFFFFFF, false);
+                x + 318, my + 13, 0xFFFFFFFF, false);
         }
 
         super.render(context, mouseX, mouseY, delta);
@@ -122,12 +116,12 @@ public class DeniswPrivScreen extends Screen {
                                 double mouseY, int button) {
 
         int x = (width - 430) / 2;
-        int y = (height - 270) / 2;
+        int y = (height - 300) / 2;
 
         if (button == 0) {
 
             for (int i = 0; i < categories.length; i++) {
-                int cy = y + 54 + i * 33;
+                int cy = y + 54 + i * 36;
 
                 if (mouseX >= x + 7 && mouseX <= x + 107
                     && mouseY >= cy - 5 && mouseY <= cy + 22) {
@@ -138,10 +132,10 @@ public class DeniswPrivScreen extends Screen {
             }
 
             for (int i = 0; i < modules[selectedCategory].length; i++) {
-                int my = y + 75 + i * 52;
+                int my = y + 75 + i * 42;
 
                 if (mouseX >= x + 128 && mouseX <= x + 405
-                    && mouseY >= my && mouseY <= my + 43) {
+                    && mouseY >= my && mouseY <= my + 36) {
 
                     if (mouseX >= x + 300) {
                         waitingForKey = i;
