@@ -10,6 +10,7 @@ import org.lwjgl.glfw.GLFW;
 public class DeniswPriv implements ClientModInitializer {
 
     private static KeyBinding openGui;
+    private static KeyBinding autoFireworkKey;
 
     @Override
     public void onInitializeClient() {
@@ -20,14 +21,23 @@ public class DeniswPriv implements ClientModInitializer {
             "category.deniswpriv"
         ));
 
-        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+        autoFireworkKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+            "key.deniswpriv.autofirework",
+            InputUtil.Type.KEYSYM,
+            GLFW.GLFW_KEY_G,
+            "category.deniswpriv"
+        ));
 
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
             AutoFirework.tick(client);
 
             while (openGui.wasPressed()) {
                 client.setScreen(new DeniswPrivScreen());
             }
 
+            while (autoFireworkKey.wasPressed()) {
+                AutoFirework.enabled = !AutoFirework.enabled;
+            }
         });
     }
 }
