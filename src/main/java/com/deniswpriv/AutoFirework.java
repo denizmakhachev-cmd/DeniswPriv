@@ -1,3 +1,4 @@
+
 package com.deniswpriv;
 
 import net.minecraft.client.MinecraftClient;
@@ -7,6 +8,9 @@ import net.minecraft.util.Hand;
 public class AutoFirework {
 
     public static boolean enabled = true;
+    public static int minDelay = 100;
+    public static int maxDelay = 1000;
+
     private static long nextUseTime = 0;
 
     public static void tick(MinecraftClient client) {
@@ -38,7 +42,11 @@ public class AutoFirework {
 
                 client.player.getInventory().selectedSlot = oldSlot;
 
-                nextUseTime = now + 1000;
+                int min = Math.max(1, minDelay);
+                int max = Math.max(min, maxDelay);
+                int delay = min + (int) (Math.random() * (max - min + 1));
+
+                nextUseTime = now + delay;
                 break;
             }
         }
