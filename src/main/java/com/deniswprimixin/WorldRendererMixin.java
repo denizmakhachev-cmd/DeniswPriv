@@ -1,6 +1,6 @@
 package com.deniswpriv.mixin;
 
-import com.deniswpriv.CostumeSky;
+import com.deniswpriv.CostumeSkyRenderer;
 import net.minecraft.client.render.Camera;
 import net.minecraft.client.render.WorldRenderer;
 import net.minecraft.client.util.math.MatrixStack;
@@ -26,8 +26,6 @@ public class WorldRendererMixin {
         Runnable fogCallback,
         CallbackInfo ci
     ) {
-        if (!CostumeSky.enabled) {
-            return;
-        }
+        CostumeSkyRenderer.render(matrices);
     }
 }
