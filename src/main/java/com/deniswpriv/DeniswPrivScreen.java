@@ -33,10 +33,24 @@ public class DeniswPrivScreen extends Screen {
         super(Text.literal("BYPASSER"));
     }
 
+    private boolean isEnabled(int category, int module) {
+        if (category == 1 && module == 4) {
+            return CostumeSky.enabled;
+        }
+        return enabled[category][module];
+    }
+
+    private void toggleModule(int category, int module) {
+        if (category == 1 && module == 4) {
+            CostumeSky.enabled = !CostumeSky.enabled;
+        } else {
+            enabled[category][module] = !enabled[category][module];
+        }
+    }
+
     @Override
     public void render(DrawContext context, int mouseX,
                        int mouseY, float delta) {
-
         this.renderBackground(context);
 
         int x = (width - 430) / 2;
@@ -53,7 +67,6 @@ public class DeniswPrivScreen extends Screen {
 
         context.drawText(textRenderer, "BYPASSER",
             x + 14, y + 15, 0xFFFFFFFF, false);
-
         context.drawText(textRenderer, "1.20.1",
             x + 382, y + 15, 0xFFAAAAAA, false);
 
@@ -80,6 +93,7 @@ public class DeniswPrivScreen extends Screen {
 
         for (int i = 0; i < currentModules.length; i++) {
             int my = y + 75 + i * 42;
+            boolean active = isEnabled(selectedCategory, i);
 
             context.fill(x + 128, my,
                 x + 414, my + 36, 0x77383838);
@@ -87,11 +101,9 @@ public class DeniswPrivScreen extends Screen {
             context.drawText(textRenderer, currentModules[i],
                 x + 140, my + 5, 0xFFFFFFFF, false);
 
-            context.drawText(textRenderer,
-                enabled[selectedCategory][i] ? "ON" : "OFF",
+            context.drawText(textRenderer, active ? "ON" : "OFF",
                 x + 140, my + 20,
-                enabled[selectedCategory][i]
-                    ? 0xFF55FFAA : 0xFF999999, false);
+                active ? 0xFF55FFAA : 0xFF999999, false);
 
             String keyName = keybinds[selectedCategory][i]
                 == GLFW.GLFW_KEY_UNKNOWN
@@ -114,12 +126,10 @@ public class DeniswPrivScreen extends Screen {
     @Override
     public boolean mouseClicked(double mouseX,
                                 double mouseY, int button) {
-
         int x = (width - 430) / 2;
         int y = (height - 300) / 2;
 
         if (button == 0) {
-
             for (int i = 0; i < categories.length; i++) {
                 int cy = y + 54 + i * 36;
 
@@ -136,14 +146,11 @@ public class DeniswPrivScreen extends Screen {
 
                 if (mouseX >= x + 128 && mouseX <= x + 405
                     && mouseY >= my && mouseY <= my + 36) {
-
                     if (mouseX >= x + 300) {
                         waitingForKey = i;
                     } else {
-                        enabled[selectedCategory][i] =
-                            !enabled[selectedCategory][i];
+                        toggleModule(selectedCategory, i);
                     }
-
                     return true;
                 }
             }
@@ -154,13 +161,11 @@ public class DeniswPrivScreen extends Screen {
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-
         if (waitingForKey != -1) {
             keybinds[selectedCategory][waitingForKey] = keyCode;
             waitingForKey = -1;
             return true;
         }
-
         return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
