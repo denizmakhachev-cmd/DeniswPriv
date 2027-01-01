@@ -25,8 +25,6 @@ public class DeniswPrivScreen extends Screen {
 
     private final boolean[][] enabled = new boolean[6][4];
 
-    private int minDelay = 100;
-    private int maxDelay = 1000;
     private boolean silentMode = true;
 
     public DeniswPrivScreen() {
@@ -110,11 +108,11 @@ public class DeniswPrivScreen extends Screen {
                 x + 140, y + 160, 0xFFFFFFFF, false);
 
             context.drawText(textRenderer,
-                "Min Delay: " + minDelay + " ms",
+                "Min Delay: " + AutoFirework.minDelay + " ms",
                 x + 140, y + 182, 0xFFCCCCCC, false);
 
             context.drawText(textRenderer,
-                "Max Delay: " + maxDelay + " ms",
+                "Max Delay: " + AutoFirework.maxDelay + " ms",
                 x + 140, y + 204, 0xFFCCCCCC, false);
 
             context.drawText(textRenderer,
@@ -151,14 +149,24 @@ public class DeniswPrivScreen extends Screen {
                 }
 
                 if (mouseY >= y + 175 && mouseY < y + 197) {
-                    minDelay = minDelay >= 1000 ? 100 : minDelay + 100;
-                    if (minDelay > maxDelay) maxDelay = minDelay;
+                    AutoFirework.minDelay =
+                        AutoFirework.minDelay >= 1000
+                            ? 100 : AutoFirework.minDelay + 100;
+
+                    if (AutoFirework.minDelay > AutoFirework.maxDelay) {
+                        AutoFirework.maxDelay = AutoFirework.minDelay;
+                    }
                     return true;
                 }
 
                 if (mouseY >= y + 197 && mouseY < y + 219) {
-                    maxDelay = maxDelay >= 1000 ? 100 : maxDelay + 100;
-                    if (maxDelay < minDelay) minDelay = maxDelay;
+                    AutoFirework.maxDelay =
+                        AutoFirework.maxDelay >= 1000
+                            ? 100 : AutoFirework.maxDelay + 100;
+
+                    if (AutoFirework.maxDelay < AutoFirework.minDelay) {
+                        AutoFirework.minDelay = AutoFirework.maxDelay;
+                    }
                     return true;
                 }
 
