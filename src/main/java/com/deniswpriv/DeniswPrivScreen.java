@@ -3,11 +3,14 @@ package com.deniswpriv;
 
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.util.InputUtil;
 import net.minecraft.text.Text;
+import org.lwjgl.glfw.GLFW;
 
 public class DeniswPrivScreen extends Screen {
 
     private int selectedCategory = 0;
+    private int waitingForKey = -1;
 
     private final String[] categories = {
         "Combat", "Visual", "Movement",
@@ -15,7 +18,7 @@ public class DeniswPrivScreen extends Screen {
     };
 
     private final String[][] modules = {
-        {"Target"},
+        {"Target", "Aim Assist", "Trigger"},
         {"ESP", "FullBright", "Nametags", "Chams"},
         {"Sprint", "Fly", "Speed", "Elytra"},
         {"Watermark", "ArrayList", "Notifications"},
@@ -24,16 +27,22 @@ public class DeniswPrivScreen extends Screen {
     };
 
     private final boolean[][] enabled = new boolean[6][4];
+    private final int[][] keybinds = new int[6][4];
 
     private boolean silentMode = true;
 
     public DeniswPrivScreen() {
         super(Text.literal("BYPASSER"));
+
+        keybinds[0][0] = GLFW.GLFW_KEY_UNKNOWN;
+        keybinds[0][1] = GLFW.GLFW_KEY_UNKNOWN;
+        keybinds[0][2] = GLFW.GLFW_KEY_UNKNOWN;
     }
 
     @Override
     public void render(DrawContext context, int mouseX,
                        int mouseY, float delta) {
+
         this.renderBackground(context);
 
         int x = (width - 430) / 2;
@@ -41,10 +50,7 @@ public class DeniswPrivScreen extends Screen {
 
         context.fill(x, y, x + 430, y + 270, 0xD9090909);
         context.fill(x, y, x + 430, y + 38, 0xCC242424);
-        context.fill(x + 1, y + 1, x + 429, y + 37, 0x55222222);
-
-        context.fill(x, y + 38, x + 115, y + 269, 0xAA181818);
-        context.fill(x + 115, y + 38, x + 116, y + 270, 0x55777777);
+        context.fill(x, y + 38, x + 115, y + 270, 0xAA181818);
 
         context.fill(x, y, x + 430, y + 1, 0x99FFFFFF);
         context.fill(x, y, x + 1, y + 270, 0x66FFFFFF);
@@ -79,45 +85,33 @@ public class DeniswPrivScreen extends Screen {
         String[] currentModules = modules[selectedCategory];
 
         for (int i = 0; i < currentModules.length; i++) {
-            int my = y + 75 + i * 38;
+            int my = y + 75 + i * 52;
 
             context.fill(x + 128, my,
-                x + 414, my + 30, 0x77383838);
-            context.fill(x + 128, my,
-                x + 414, my + 1, 0x55FFFFFF);
+                x + 414, my + 43, 0x77383838);
 
             context.drawText(textRenderer, currentModules[i],
-                x + 140, my + 11, 0xFFFFFFFF, false);
+                x + 140, my + 8, 0xFFFFFFFF, false);
 
-            context.fill(x + 389, my + 9,
-                x + 402, my + 21,
+            context.drawText(textRenderer,
+                enabled[selectedCategory][i] ? "ON" : "OFF",
+                x + 140, my + 25,
                 enabled[selectedCategory][i]
-                    ? 0xFFFFFFFF : 0xFF666666);
-        }
+                    ? 0xFFFFFFFF : 0xFF999999, false);
 
-        if (selectedCategory == 0 && enabled[0][0]) {
-            context.fill(x + 128, y + 125,
-                x + 414, y + 255, 0xAA171717);
+            String keyName = keybinds[selectedCategory][i]
+                == GLFW.GLFW_KEY_UNKNOWN
+                ? "NONE"
+                : InputUtil.fromKeyCode(
+                    keybinds[selectedCategory][i], 0
+                  ).getLocalizedText().getString();
 
-            context.drawText(textRenderer, "TARGET SETTINGS",
-                x + 140, y + 135, 0xFFFFFFFF, false);
-
-            context.drawText(textRenderer,
-                "Auto Firework: " +
-                (AutoFirework.enabled ? "ON" : "OFF"),
-                x + 140, y + 160, 0xFFFFFFFF, false);
+            context.fill(x + 310, my + 8,
+                x + 405, my + 34, 0xAA222222);
 
             context.drawText(textRenderer,
-                "Min Delay: " + AutoFirework.minDelay + " ms",
-                x + 140, y + 182, 0xFFCCCCCC, false);
-
-            context.drawText(textRenderer,
-                "Max Delay: " + AutoFirework.maxDelay + " ms",
-                x + 140, y + 204, 0xFFCCCCCC, false);
-
-            context.drawText(textRenderer,
-                "Mode: " + (silentMode ? "Silent" : "Normal"),
-                x + 140, y + 226, 0xFFCCCCCC, false);
+                waitingForKey == i ? "PRESS KEY" : keyName,
+                x + 318, my + 17, 0xFFFFFFFF, false);
         }
 
         super.render(context, mouseX, mouseY, delta);
@@ -126,69 +120,54 @@ public class DeniswPrivScreen extends Screen {
     @Override
     public boolean mouseClicked(double mouseX,
                                 double mouseY, int button) {
+
         int x = (width - 430) / 2;
         int y = (height - 270) / 2;
 
         if (button == 0) {
+
             for (int i = 0; i < categories.length; i++) {
                 int cy = y + 54 + i * 33;
 
                 if (mouseX >= x + 7 && mouseX <= x + 107
                     && mouseY >= cy - 5 && mouseY <= cy + 22) {
                     selectedCategory = i;
-                    return true;
-                }
-            }
-
-            if (selectedCategory == 0 && enabled[0][0]
-                && mouseX >= x + 128 && mouseX <= x + 414) {
-
-                if (mouseY >= y + 153 && mouseY < y + 175) {
-                    AutoFirework.enabled = !AutoFirework.enabled;
-                    return true;
-                }
-
-                if (mouseY >= y + 175 && mouseY < y + 197) {
-                    AutoFirework.minDelay =
-                        AutoFirework.minDelay >= 1000
-                            ? 100 : AutoFirework.minDelay + 100;
-
-                    if (AutoFirework.minDelay > AutoFirework.maxDelay) {
-                        AutoFirework.maxDelay = AutoFirework.minDelay;
-                    }
-                    return true;
-                }
-
-                if (mouseY >= y + 197 && mouseY < y + 219) {
-                    AutoFirework.maxDelay =
-                        AutoFirework.maxDelay >= 1000
-                            ? 100 : AutoFirework.maxDelay + 100;
-
-                    if (AutoFirework.maxDelay < AutoFirework.minDelay) {
-                        AutoFirework.minDelay = AutoFirework.maxDelay;
-                    }
-                    return true;
-                }
-
-                if (mouseY >= y + 219 && mouseY < y + 241) {
-                    silentMode = !silentMode;
+                    waitingForKey = -1;
                     return true;
                 }
             }
 
             for (int i = 0; i < modules[selectedCategory].length; i++) {
-                int my = y + 75 + i * 38;
+                int my = y + 75 + i * 52;
 
-                if (mouseX >= x + 128 && mouseX <= x + 414
-                    && mouseY >= my && mouseY <= my + 30) {
-                    enabled[selectedCategory][i] =
-                        !enabled[selectedCategory][i];
+                if (mouseX >= x + 128 && mouseX <= x + 405
+                    && mouseY >= my && mouseY <= my + 43) {
+
+                    if (mouseX >= x + 300) {
+                        waitingForKey = i;
+                    } else {
+                        enabled[selectedCategory][i] =
+                            !enabled[selectedCategory][i];
+                    }
+
                     return true;
                 }
             }
         }
 
         return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+
+        if (waitingForKey != -1) {
+            keybinds[selectedCategory][waitingForKey] = keyCode;
+            waitingForKey = -1;
+            return true;
+        }
+
+        return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
     @Override
