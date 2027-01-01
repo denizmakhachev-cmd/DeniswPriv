@@ -1,3 +1,4 @@
+
 package com.deniswpriv;
 
 import net.minecraft.client.gui.DrawContext;
@@ -29,129 +30,149 @@ public class DeniswPrivScreen extends Screen {
     private boolean silentMode = true;
 
     public DeniswPrivScreen() {
-        super(Text.literal("DeniswPriv"));
+        super(Text.literal("BYPASSER"));
     }
 
     @Override
-    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+    public void render(DrawContext context, int mouseX,
+                       int mouseY, float delta) {
         this.renderBackground(context);
 
-        int x = (width - 520) / 2;
-        int y = (height - 320) / 2;
+        int x = (width - 430) / 2;
+        int y = (height - 270) / 2;
 
-        context.fill(x, y, x + 520, y + 320, 0xE9101420);
-        context.fill(x, y, x + 520, y + 38, 0xFF171F30);
-        context.fill(x, y + 38, x + 145, y + 320, 0xFF111722);
+        context.fill(x, y, x + 430, y + 270, 0xD9090909);
+        context.fill(x, y, x + 430, y + 38, 0xCC242424);
+        context.fill(x + 1, y + 1, x + 429, y + 37, 0x55222222);
 
-        context.drawText(textRenderer, "DeniswPriv",
-            x + 15, y + 14, 0xFF55AAFF, false);
+        context.fill(x, y + 38, x + 115, y + 269, 0xAA181818);
+        context.fill(x + 115, y + 38, x + 116, y + 270, 0x55777777);
+
+        context.fill(x, y, x + 430, y + 1, 0x99FFFFFF);
+        context.fill(x, y, x + 1, y + 270, 0x66FFFFFF);
+        context.fill(x + 429, y, x + 430, y + 270, 0x44FFFFFF);
+        context.fill(x, y + 269, x + 430, y + 270, 0x44FFFFFF);
+
+        context.drawText(textRenderer, "BYPASSER",
+            x + 14, y + 15, 0xFFFFFFFF, false);
 
         context.drawText(textRenderer, "1.20.1",
-            x + 465, y + 14, 0xFF888888, false);
+            x + 382, y + 15, 0xFFAAAAAA, false);
 
         for (int i = 0; i < categories.length; i++) {
-            int cy = y + 55 + i * 36;
+            int cy = y + 54 + i * 33;
 
             if (selectedCategory == i) {
-                context.fill(x + 8, cy - 5, x + 137, cy + 23, 0xFF263C5A);
-                context.fill(x + 8, cy - 5, x + 11, cy + 23, 0xFF55AAFF);
+                context.fill(x + 7, cy - 5,
+                    x + 107, cy + 22, 0x66555555);
+                context.fill(x + 7, cy - 5,
+                    x + 9, cy + 22, 0xFFFFFFFF);
             }
 
             context.drawText(textRenderer, categories[i],
-                x + 20, cy + 4,
-                selectedCategory == i ? 0xFF55AAFF : 0xFFCCCCCC, false);
+                x + 17, cy + 4,
+                selectedCategory == i
+                    ? 0xFFFFFFFF : 0xFFAAAAAA, false);
         }
 
         context.drawText(textRenderer, categories[selectedCategory],
-            x + 165, y + 55, 0xFF55AAFF, false);
+            x + 132, y + 55, 0xFFFFFFFF, false);
 
         String[] currentModules = modules[selectedCategory];
 
         for (int i = 0; i < currentModules.length; i++) {
-            int my = y + 85 + i * 43;
+            int my = y + 75 + i * 38;
 
-            context.fill(x + 160, my, x + 505, my + 34, 0xFF1C2635);
+            context.fill(x + 128, my,
+                x + 414, my + 30, 0x77383838);
+            context.fill(x + 128, my,
+                x + 414, my + 1, 0x55FFFFFF);
 
             context.drawText(textRenderer, currentModules[i],
-                x + 175, my + 12, 0xFFFFFFFF, false);
+                x + 140, my + 11, 0xFFFFFFFF, false);
 
-            int color = enabled[selectedCategory][i]
-                ? 0xFF55AAFF : 0xFF555D69;
-
-            context.fill(x + 470, my + 10, x + 492, my + 24, color);
+            context.fill(x + 389, my + 9,
+                x + 402, my + 21,
+                enabled[selectedCategory][i]
+                    ? 0xFFFFFFFF : 0xFF666666);
         }
 
         if (selectedCategory == 0 && enabled[0][0]) {
-            context.drawText(textRenderer, "Target Settings",
-                x + 165, y + 250, 0xFF55AAFF, false);
+            context.fill(x + 128, y + 125,
+                x + 414, y + 255, 0xAA171717);
+
+            context.drawText(textRenderer, "TARGET SETTINGS",
+                x + 140, y + 135, 0xFFFFFFFF, false);
 
             context.drawText(textRenderer,
-                "Auto Firework: " + (AutoFirework.enabled ? "ON" : "OFF"),
-                x + 165, y + 265, 0xFFFFFFFF, false);
+                "Auto Firework: " +
+                (AutoFirework.enabled ? "ON" : "OFF"),
+                x + 140, y + 160, 0xFFFFFFFF, false);
 
             context.drawText(textRenderer,
                 "Min Delay: " + minDelay + " ms",
-                x + 165, y + 280, 0xFFFFFFFF, false);
+                x + 140, y + 182, 0xFFCCCCCC, false);
 
             context.drawText(textRenderer,
                 "Max Delay: " + maxDelay + " ms",
-                x + 165, y + 295, 0xFFFFFFFF, false);
+                x + 140, y + 204, 0xFFCCCCCC, false);
 
             context.drawText(textRenderer,
                 "Mode: " + (silentMode ? "Silent" : "Normal"),
-                x + 165, y + 310, 0xFFFFFFFF, false);
+                x + 140, y + 226, 0xFFCCCCCC, false);
         }
 
         super.render(context, mouseX, mouseY, delta);
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        int x = (width - 520) / 2;
-        int y = (height - 320) / 2;
+    public boolean mouseClicked(double mouseX,
+                                double mouseY, int button) {
+        int x = (width - 430) / 2;
+        int y = (height - 270) / 2;
 
         if (button == 0) {
             for (int i = 0; i < categories.length; i++) {
-                int cy = y + 55 + i * 36;
+                int cy = y + 54 + i * 33;
 
-                if (mouseX >= x + 8 && mouseX <= x + 137
-                    && mouseY >= cy - 5 && mouseY <= cy + 23) {
+                if (mouseX >= x + 7 && mouseX <= x + 107
+                    && mouseY >= cy - 5 && mouseY <= cy + 22) {
                     selectedCategory = i;
                     return true;
                 }
             }
 
             if (selectedCategory == 0 && enabled[0][0]
-                && mouseX >= x + 160 && mouseX <= x + 505) {
+                && mouseX >= x + 128 && mouseX <= x + 414) {
 
-                if (mouseY >= y + 260 && mouseY < y + 277) {
+                if (mouseY >= y + 153 && mouseY < y + 175) {
                     AutoFirework.enabled = !AutoFirework.enabled;
                     return true;
                 }
 
-                if (mouseY >= y + 277 && mouseY < y + 292) {
+                if (mouseY >= y + 175 && mouseY < y + 197) {
                     minDelay = minDelay >= 1000 ? 100 : minDelay + 100;
                     if (minDelay > maxDelay) maxDelay = minDelay;
                     return true;
                 }
 
-                if (mouseY >= y + 292 && mouseY < y + 307) {
+                if (mouseY >= y + 197 && mouseY < y + 219) {
                     maxDelay = maxDelay >= 1000 ? 100 : maxDelay + 100;
                     if (maxDelay < minDelay) minDelay = maxDelay;
                     return true;
                 }
 
-                if (mouseY >= y + 307 && mouseY <= y + 320) {
+                if (mouseY >= y + 219 && mouseY < y + 241) {
                     silentMode = !silentMode;
                     return true;
                 }
             }
 
             for (int i = 0; i < modules[selectedCategory].length; i++) {
-                int my = y + 85 + i * 43;
+                int my = y + 75 + i * 38;
 
-                if (mouseX >= x + 160 && mouseX <= x + 505
-                    && mouseY >= my && mouseY <= my + 34) {
+                if (mouseX >= x + 128 && mouseX <= x + 414
+                    && mouseY >= my && mouseY <= my + 30) {
                     enabled[selectedCategory][i] =
                         !enabled[selectedCategory][i];
                     return true;
