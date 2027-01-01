@@ -17,7 +17,7 @@ public class WorldRendererMixin {
         method = "renderSky",
         at = @At("TAIL")
     )
-    private void deniswpriv$renderCostumeSky(
+    private static void deniswpriv$renderCostumeSky(
         MatrixStack matrices,
         Matrix4f projectionMatrix,
         float tickDelta,
